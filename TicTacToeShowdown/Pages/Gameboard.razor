@@ -1,0 +1,124 @@
+﻿ @page "/game"
+
+<h3 class="text-center">Tic Tac Toe</h3>
+<Scoreboard/>
+<div class="game-container">
+    @for (int row = 0; row < 3; row++)
+    {
+        <div class="board-row">
+            @for (int col = 0; col < 3; col++)
+            {
+                <button class="cell" @onclick="() => MakeMove(row, col)">
+                    @board[row, col]
+                </button>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(gameStatus))
+    {
+        <div class="status-message mt-3 text-center">
+            <strong>@gameStatus</strong>
+        </div>
+        <div class="text-center mt-2">
+            <button class="btn btn-primary" @onclick="ResetGame">Play Again</button>
+        </div>
+    }
+</div>
+<style>
+    .game-container {
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .board-row {
+        display: flex;
+    }
+
+    .cell {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+        margin: 4px;
+        text-align: center;
+        vertical-align: middle;
+        background-color: #f0f0f0;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+
+        .cell:hover {
+            background-color: #e0e0e0;
+        }
+</style>
+@code {
+    private string[,] board = new string[3, 3];
+    private string currentPlayer = "X";
+    private string? gameStatus;
+    private bool gameEnded = false;
+
+    private void MakeMove(int row, int col)
+    {
+        if (gameEnded || !string.IsNullOrEmpty(board[row, col]))
+            return;
+
+        board[row, col] = currentPlayer;
+
+        if (CheckWinner(currentPlayer))
+        {
+            gameStatus = $"Player {currentPlayer} wins!";
+            gameEnded = true;
+
+            // TODO: Send win result to ScoreService or SignalR
+            // await ScoreService.UpdateScore(currentPlayer);
+
+        }
+        else if (IsDraw())
+        {
+            gameStatus = "It's a draw!";
+            gameEnded = true;
+
+            // TODO: Optionally track draws
+        }
+        else
+        {
+            currentPlayer = currentPlayer == "X" ? "O" : "X";
+        }
+    }
+
+    private bool CheckWinner(string player)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            if (board[i, 0] == player && board[i, 1] == player && board[i, 2] == player)
+                return true;
+            if (board[0, i] == player && board[1, i] == player && board[2, i] == player) 
+                return true;
+        }
+        if (board[0, 0] == player && board[1, 1] == player && board[2, 2] == player)
+            return true;
+        if (board[0, 2] == player && board[1, 1] == player && board[2, 0] == player) 
+            return true;
+
+        return false;
+    }
+
+    private bool IsDraw()
+    {
+        foreach (var cell in board)
+        {
+            if (string.IsNullOrEmpty(cell))
+                return false;
+        }
+        return true;
+    }
+
+    private void ResetGame()
+    {
+        board = new string[3, 3];
+        currentPlayer = "X";
+        gameStatus = null;
+        gameEnded = false;
+    }
+}

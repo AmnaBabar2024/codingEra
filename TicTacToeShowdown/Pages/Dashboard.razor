@@ -1,0 +1,62 @@
+﻿@page "/dashboard"
+@using System.Net.Http.Json
+@inject HttpClient Http
+<h3 style="color:cadetblue">Dashboard</h3>
+<h3 class="text-center">📜 Game History</h3>
+
+@if (gameHistory is null)
+{
+    <p class="text-center">Loading game history...</p>
+}
+else if (!gameHistory.Any())
+{
+    <p class="text-center">No games have been played yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Game ID</th>
+                    <th scope="col">Winner</th>
+                    <th scope="col">Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var game in gameHistory.OrderByDescending(g => g.Timestamp))
+                {
+                    <tr>
+                        <td>@game.GameId</td>
+                        <td>@(string.IsNullOrEmpty(game.Winner) ? "Draw" : game.Winner)</td>
+                        <td>@game.Timestamp.ToString("f")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<GameHistoryEntry>? gameHistory;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            gameHistory = await Http.GetFromJsonAsync<List<GameHistoryEntry>>("api/gamehistory");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error fetching game history: {ex.Message}");
+            // Optionally, handle the error (e.g., show a message to the user)
+        }
+    }
+
+    public class GameHistoryEntry
+    {
+        public int GameId { get; set; }
+        public string? Winner { get; set; }
+        public DateTime Timestamp { get; set; }
+    }
+}
