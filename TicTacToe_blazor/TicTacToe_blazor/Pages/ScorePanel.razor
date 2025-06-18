@@ -1,0 +1,34 @@
+﻿@page "/scorepanel"
+<h2 class="text-center mt-4">📊 Scoreboard</h2>
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 400px;">
+        <h4 class="text-center mb-3">🏆 Current Scores</h4>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span>Player 1 (❌):</span>
+            <strong>@Player1Score</strong>
+        </div>
+        <div class="d-flex justify-content-between">
+            <span>Player 2 (⭕):</span>
+            <strong>@Player2Score</strong>
+        </div>
+
+        <div class="text-center mt-4">
+            <button class="btn btn-outline-primary" @onclick="BackToHome">🔙 Back to Home</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    int Player1Score = 2; 
+    int Player2Score = 1;
+
+    [Inject] NavigationManager Navigation { get; set; }
+
+    void BackToHome()
+    {
+        Navigation.NavigateTo("/home");
+    }
+}
+
