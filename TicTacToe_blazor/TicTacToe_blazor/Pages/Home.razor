@@ -1,0 +1,23 @@
+﻿@page "/home"
+
+
+@inject NavigationManager Navigation
+
+<h1 class="text-center mt-4">🎮 Welcome to Tic Tac Toe!</h1>
+
+<div class="d-flex flex-column align-items-center mt-5">
+    <button class="btn btn-primary btn-lg mb-3" @onclick="GoToGame">▶️ Play Game</button>
+    <button class="btn btn-secondary btn-lg" @onclick="GoToScoreboard">📊 View Scoreboard</button>
+</div>
+
+@code {
+    void GoToGame()
+    {
+        Navigation.NavigateTo("/tictactoe");
+    }
+
+    void GoToScoreboard()
+    {
+        Navigation.NavigateTo("/scorepanel");
+    }
+}

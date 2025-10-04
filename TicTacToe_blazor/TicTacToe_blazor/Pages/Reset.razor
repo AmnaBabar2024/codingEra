@@ -1,0 +1,25 @@
+﻿@using System.Net.Http.Json
+@inject HttpClient Http
+<h3>Reset</h3>
+<button class="btn btn-danger mb-3" @onclick="ResetScores">
+    🔄 Reset Scores
+</button>
+
+@code {
+    /// <summary>
+    /// Calls POST /api/scores/reset (you must implement this endpoint server‑side).
+    /// </summary>
+    private async Task ResetScores()
+    {
+        var response = await Http.PostAsync("https://localhost:7172/api/Player", null);
+        if (response.IsSuccessStatusCode)
+        {
+            // Optionally, raise a SignalR event or simply rely on Scoreboard's hub listener
+        }
+        else
+        {
+            // Handle error (show toast, console log, etc.)
+            Console.Error.WriteLine("Failed to reset scores");
+        }
+    }
+}

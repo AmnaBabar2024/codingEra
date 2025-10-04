@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "P/zfeCr8v1QCxIFkzLI8AWrkeHeRX7V8TyJmf8wqd6E=",
+  "Source": "TicTacToe_API",
+  "BasePath": "_content/TicTacToe_API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

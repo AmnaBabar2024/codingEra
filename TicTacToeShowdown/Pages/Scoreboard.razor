@@ -1,0 +1,75 @@
+﻿@page "/scoreboard"
+@using System.Net.Http.Json
+@using Microsoft.AspNetCore.SignalR.Client
+@inject HttpClient Http
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<h3 class="text-center">🏆 Live Scoreboard</h3>
+<Reset/>
+@if (scores is null)
+{
+    <p class="text-center">Loading scores...</p>
+}
+else
+{
+    <div class="row justify-content-center">
+        @foreach (var player in scores)
+        {
+            <div class="col-md-4">
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@player.PlayerName</h5>
+                        <p class="card-text">Wins: <strong>@player.Wins</strong></p>
+                        <p class="card-text">Losses: <strong>@player.Losses</strong></p>
+                        <p class="card-text">Draws: <strong>@player.Draws</strong></p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<PlayerScore>? scores;
+    private HubConnection? hubConnection;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadScores();
+
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(Navigation.ToAbsoluteUri("/scorehub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        hubConnection.On("ScoreUpdated", async () =>
+        {
+            await LoadScores(); // Refresh scores on notification
+            StateHasChanged();
+        });
+
+        await hubConnection.StartAsync();
+    }
+
+    private async Task LoadScores()
+    {
+        scores = await Http.GetFromJsonAsync<List<PlayerScore>>("api/scores");
+    }
+
+    public void Dispose()
+    {
+        if (hubConnection is not null)
+        {
+            _ = hubConnection.DisposeAsync();
+        }
+    }
+
+    public class PlayerScore
+    {
+        public string PlayerName { get; set; } = "";
+        public int Wins { get; set; }
+        public int Losses { get; set; }
+        public int Draws { get; set; }
+    }
+}

@@ -1,0 +1,120 @@
+﻿@page "/tictactoe"
+<h3>Tic Tac Toe</h3>
+
+<h2>Player <img src="@turnNumber" width="32" height="32" />'s TURN</h2>
+<h1>@isItGameOverYet</h1>
+<h3>
+	<button class="btn btn-primary" @onclick="Reset">Reset</button>
+</h3>
+
+<table class="TicTacToe">
+	@for (int row = 0; row < 3; row++)
+	{
+		<tr>
+			@for (int col = 0; col < 3; col++)
+			{
+				int index = row * 3 + col;
+				<td>
+					<button class="btn @(cells[index].BackColor)" @onclick="() => OnClick(index)">
+						<img src="@cells[index].ImageSource" width="128" height="128" />
+					</button>
+				</td>
+			}
+		</tr>
+	}
+</table>
+@code {
+	
+	public class Cell
+	{
+		public bool IsActive { get; set; }
+		public string ImageSource { get; set; } = "/images/blank.jpg";
+		public string BackColor { get; set; } = "btn-light";
+		public bool IsPlayer1 { get; private set; }
+
+		public void Click(bool isPlayer1Turn)
+		{
+			if (IsActive) 
+				return;
+
+			IsActive = true;
+			IsPlayer1 = isPlayer1Turn;
+			ImageSource = isPlayer1Turn ? "/images/cross.jpg" : "/images/Oh.jpg";
+			BackColor = isPlayer1Turn ? "btn-success" : "btn-danger";
+		}
+
+		public void Reset()
+		{
+			IsActive = false;
+			ImageSource = "";
+			BackColor = "btn-light";
+		}
+
+		public bool IsWin(Cell b, Cell c)
+		{
+			return IsActive && b.IsActive && c.IsActive &&
+							IsPlayer1 == b.IsPlayer1 && IsPlayer1 == c.IsPlayer1;
+		}
+	}
+    Cell[] cells = new Cell[9];
+    string isItGameOverYet = "";
+    bool isPlayer1Turn = true;
+    bool isGameOver = false;
+
+    public string turnNumber => isPlayer1Turn ? "/images/cross.jpg" : "/images/Oh.jpg";
+
+    protected override void OnInitialized()
+    {
+        for (int i = 0; i < 9; i++)
+            cells[i] = new Cell();
+    }
+
+    void Reset()
+    {
+        for (int i = 0; i < 9; i++)
+            cells[i].Reset();
+
+        isGameOver = false;
+        isPlayer1Turn = true;
+        isItGameOverYet = "";
+    }
+
+    void OnClick(int i)
+    {
+        if (isGameOver || cells[i].IsActive)
+            return;
+
+        cells[i].Click(isPlayer1Turn);
+
+        if (IsWin())
+        {
+            isGameOver = true;
+            isItGameOverYet = $"Player {(isPlayer1Turn ? 1 : 2)} Wins!";
+            return;
+        }
+
+        if (cells.All(c => c.IsActive))
+        {
+            isGameOver = true;
+            isItGameOverYet = "It's a Draw!";
+            return;
+        }
+
+        isPlayer1Turn = !isPlayer1Turn;
+    }
+
+    private bool IsWin()
+    {
+        return
+            cells[0].IsWin(cells[1], cells[2]) ||
+            cells[3].IsWin(cells[4], cells[5]) ||
+            cells[6].IsWin(cells[7], cells[8]) ||
+            cells[0].IsWin(cells[3], cells[6]) ||
+            cells[1].IsWin(cells[4], cells[7]) ||
+            cells[2].IsWin(cells[5], cells[8]) ||
+            cells[0].IsWin(cells[4], cells[8]) ||
+            cells[2].IsWin(cells[4], cells[6]);
+    }
+
+
+}

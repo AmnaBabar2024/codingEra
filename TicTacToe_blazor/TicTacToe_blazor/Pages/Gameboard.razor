@@ -1,0 +1,489 @@
+﻿@page "/game"
+@inject HttpClient Http
+@inject HubConnection HubConnection
+@inject NavigationManager Navigation
+@using Domain.Entities
+<h3 class="text-center">Tic Tac Toe</h3>
+<Scoreboard />
+
+<div class="game-container">
+    @for (int row = 0; row < 3; row++)
+    {
+        <div class="board-row">
+            @for (int col = 0; col < 3; col++)
+            {
+                <button class="cell" @onclick="() => MakeMove(row, col)">
+                    @board[row][col]
+                </button>
+            }
+        </div>
+    }
+    <div class="align-content-center">
+        <button class="btn btn-primary btn-lg mb-3" @onclick="GoToGame">▶️ Play Game</button>
+    </div>
+
+    
+    @if (!string.IsNullOrEmpty(gameStatus))
+    {
+        <div class="status-message mt-3 text-center">
+            <strong>@gameStatus</strong>
+        </div>
+        <div class="text-center mt-2">
+            <button class="btn btn-primary" @onclick="ResetGame">Play Again</button>
+        </div>
+    }
+</div>
+
+<style>
+    .game-container {
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .board-row {
+        display: flex;
+    }
+
+    .cell {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+        margin: 4px;
+        text-align: center;
+        vertical-align: middle;
+        background-color: #f0f0f0;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+
+    .cell:hover {
+        background-color: #e0e0e0;
+    }
+</style>
+
+@code {
+    private List<List<string?>> board = new();
+    private string currentPlayer = "X";
+    private string? gameStatus;
+    private bool gameEnded = false;
+    private Guid currentGameId = Guid.NewGuid();
+
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     // Initialize empty board
+    //     board = Enumerable.Range(0, 3).Select(_ => Enumerable.Repeat<string?>(null, 3).ToList()).ToList();
+
+    //     // Setup SignalR
+    //     HubConnection.On<GameStatusDTO>("ReceiveMove", (result) =>
+    //     {
+    //         board = result.Board;
+    //         currentPlayer = result.CurrentTurn;
+    //         gameStatus = result.IsDraw
+    //             ? "It's a draw!"
+    //             : !string.IsNullOrEmpty(result.Winner) ? $"Player {result.Winner} wins!" : null;
+    //         gameEnded = result.IsDraw || !string.IsNullOrEmpty(result.Winner);
+    //         InvokeAsync(StateHasChanged);
+    //     });
+
+    //     if (HubConnection.State == HubConnectionState.Disconnected)
+    //         await HubConnection.StartAsync();
+    // }
+    protected override async Task OnInitializedAsync()
+    {
+        // Initialize empty board
+        board = Enumerable.Range(0, 3).Select(_ => Enumerable.Repeat<string?>(null, 3).ToList()).ToList();
+
+        HubConnection = new HubConnectionBuilder()
+            .WithUrl("https://localhost:7172/gamehub") 
+            .WithAutomaticReconnect()
+            .Build();
+
+        //  Register event handler
+        HubConnection.On<GameStatusDTO>("ReceiveMove", (result) =>
+        {
+            board = result.Board;
+            currentPlayer = result.CurrentTurn;
+            gameStatus = result.IsDraw
+                ? "It's a draw!"
+                : !string.IsNullOrEmpty(result.Winner) ? $"Player {result.Winner} wins!" : null;
+            gameEnded = result.IsDraw || !string.IsNullOrEmpty(result.Winner);
+            InvokeAsync(StateHasChanged);
+        });
+
+        
+        if (HubConnection.State == HubConnectionState.Disconnected)
+        {
+            try
+            {
+                await HubConnection.StartAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"SignalR connection error: {ex.Message}");
+            }
+        }
+    }
+
+    private async Task MakeMove(int row, int col)
+    {
+        if (gameEnded || !string.IsNullOrEmpty(board[row][col]))
+            return;
+
+        try
+        {
+            var move = new MoveDTO
+                {
+                    Player = currentPlayer,
+                    Row = row,
+                    Col = col,
+                    GameId = currentGameId
+                };
+
+            var response = await Http.PostAsJsonAsync("https://localhost:7172/api/Game/make-move", move);
+            response.EnsureSuccessStatusCode();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+    }
+
+    private async Task ResetGame()
+    {
+        currentGameId = Guid.NewGuid();
+        board = Enumerable.Range(0, 3).Select(_ => Enumerable.Repeat<string?>(null, 3).ToList()).ToList();
+        currentPlayer = "X";
+        gameStatus = null;
+        gameEnded = false;
+        await InvokeAsync(StateHasChanged);
+    }
+    void GoToGame()
+    {
+        Navigation.NavigateTo("/tictactoe");
+    }
+}
+
+@* @page "/game"
+@inject HttpClient Http
+
+<h3 class="text-center">Tic Tac Toe</h3>
+<Scoreboard />
+
+<div class="game-container">
+    @for (int row = 0; row < 3; row++)
+    {
+        <div class="board-row">
+            @for (int col = 0; col < 3; col++)
+            {
+                <button class="cell" @onclick="() => MakeMove(row, col)">
+                    @board[row][col]
+                </button>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(gameStatus))
+    {
+        <div class="status-message mt-3 text-center">
+            <strong>@gameStatus</strong>
+        </div>
+        <div class="text-center mt-2">
+            <button class="btn btn-primary" @onclick="ResetGame">Play Again</button>
+        </div>
+    }
+</div>
+
+<style>
+    .game-container {
+    max-width: 400px;
+    margin: auto;
+    }
+
+    .board-row {
+    display: flex;
+    }
+
+    .cell {
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    margin: 4px;
+    text-align: center;
+    vertical-align: middle;
+    background-color: #f0f0f0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    }
+
+    .cell:hover {
+    background-color: #e0e0e0;
+    }
+</style>
+
+@code {
+    private List<List<string?>> board = new() { new(), new(), new() };
+    private string currentPlayer = "X";
+    private string? gameStatus;
+    private bool gameEnded = false;
+    private Guid currentGameId = Guid.NewGuid();
+    [Inject] 
+    private HubConnection? hubConnection { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        board = new List<List<string?>> {
+            new() { null, null, null },
+            new() { null, null, null },
+            new() { null, null, null }
+        };
+
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl("https://localhost:7286/gamehub")
+            .WithAutomaticReconnect()
+            .Build();
+
+        hubConnection.On<GameStatusDTO>("ReceiveMove", (data) =>
+        {
+            board = data.Board;
+            currentPlayer = data.CurrentTurn;
+            gameStatus = data.Winner != null ? $"Player {data.Winner} wins!" : data.IsDraw ? "It's a draw!" : null;
+            gameEnded = data.GameOver;
+            InvokeAsync(StateHasChanged);
+        });
+        if (hubConnection.State == HubConnectionState.Disconnected)
+            await hubConnection.StartAsync();
+    }
+
+    protected override void OnInitialized()
+    {
+        InitializeEmptyBoard();
+    }
+
+    private void InitializeEmptyBoard()
+    {
+        board = new List<List<string?>>();
+        for (int i = 0; i < 3; i++)
+        {
+            board.Add(new List<string?> { "", "", "" });
+        }
+
+        gameStatus = null;
+        gameEnded = false;
+        currentPlayer = "X";
+    }
+    private async Task MakeMove(int row, int col)
+    {
+        if (gameEnded || !string.IsNullOrEmpty(board[row][col]))
+            return;
+        try
+        {
+
+            var move = new MoveDTO
+                {
+                    Player = currentPlayer,
+                    Row = row,
+                    Col = col,
+                    GameId = currentGameId
+                };
+
+            var response = await Http.PostAsJsonAsync("https://localhost:7286/api/Game/make-move", move);
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GameStatusDTO>();
+                if (result != null)
+                {
+                    board = result.Board;
+                    currentPlayer = result.CurrentTurn;
+                    gameStatus = result.GameOver
+                        ? (string.IsNullOrEmpty(result.Winner) ? "It's a draw!" : $"Player {result.Winner} wins!")
+                        : null;
+                    gameEnded = result.GameOver;
+                }
+            }
+            else
+            {
+                gameStatus = "Error communicating with server.";
+            }
+        }
+        catch (Exception ex)
+        {
+            gameStatus = $"Unexpected error: {ex.Message}";
+            Console.WriteLine(gameStatus);
+        }
+        
+    }
+    // private async Task MakeMove(int row, int col)
+    // {
+    //     if (gameEnded || !string.IsNullOrEmpty(board[row, col]))
+    //         return;
+
+    //     var move = new MoveDTO
+    //         {
+    //             Player = currentPlayer,
+    //             Row = row,
+    //             Col = col,
+    //             GameId = currentGameId
+    //         };
+
+    //     var response = await Http.PostAsJsonAsync("api/game/play-move", move);
+    //     if (response.IsSuccessStatusCode)
+    //     {
+    //         var status = await response.Content.ReadFromJsonAsync<GameStatusDTO>();
+
+    //         if (status != null)
+    //         {
+    //             board = status.Board;
+    //             currentPlayer = status.CurrentTurn;
+    //             gameStatus = string.IsNullOrEmpty(status.Winner)? null : $"Player {status.Winner} wins!";
+    //             gameEnded = !string.IsNullOrEmpty(status.Winner) || IsDraw();
+    //         }
+    //     }
+    // }
+
+    private bool IsDraw()
+    {
+        foreach (var row in board)
+        {
+            foreach (var cell in row)
+            {
+                if (string.IsNullOrEmpty(cell))
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    private void ResetGame()
+    {
+        currentGameId = Guid.NewGuid(); // Start a new game session
+        InitializeEmptyBoard();
+    }
+
+}
+@*  @page "/game"
+ @inject HttpClient Http
+<h3 class="text-center">Tic Tac Toe</h3>
+<Scoreboard/>
+<div class="game-container">
+    @for (int row = 0; row < 3; row++)
+    {
+        <div class="board-row">
+            @for (int col = 0; col < 3; col++)
+            {
+                <button class="cell" @onclick="() => MakeMove(row, col)">
+                    @board[row, col]
+                </button>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(gameStatus))
+    {
+        <div class="status-message mt-3 text-center">
+            <strong>@gameStatus</strong>
+        </div>
+        <div class="text-center mt-2">
+            <button class="btn btn-primary" @onclick="ResetGame">Play Again</button>
+        </div>
+    }
+</div>
+<style>
+    .game-container {
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .board-row {
+        display: flex;
+    }
+
+    .cell {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+        margin: 4px;
+        text-align: center;
+        vertical-align: middle;
+        background-color: #f0f0f0;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+
+        .cell:hover {
+            background-color: #e0e0e0;
+        }
+</style>
+@code {
+    private string[,] board = new string[3, 3];
+    private string currentPlayer = "X";
+    private string? gameStatus;
+    private bool gameEnded = false;
+
+    private void MakeMove(int row, int col)
+    {
+        if (gameEnded || !string.IsNullOrEmpty(board[row, col]))
+            return;
+
+        board[row, col] = currentPlayer;
+
+        if (CheckWinner(currentPlayer))
+        {
+            gameStatus = $"Player {currentPlayer} wins!";
+            gameEnded = true;
+
+            // TODO: Send win result to ScoreService or SignalR
+            // await ScoreService.UpdateScore(currentPlayer);
+
+        }
+        else if (IsDraw())
+        {
+            gameStatus = "It's a draw!";
+            gameEnded = true;
+
+            // TODO: Optionally track draws
+        }
+        else
+        {
+            currentPlayer = currentPlayer == "X" ? "O" : "X";
+        }
+    }
+
+    private bool CheckWinner(string player)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            if (board[i, 0] == player && board[i, 1] == player && board[i, 2] == player)
+                return true;
+            if (board[0, i] == player && board[1, i] == player && board[2, i] == player) 
+                return true;
+        }
+        if (board[0, 0] == player && board[1, 1] == player && board[2, 2] == player)
+            return true;
+        if (board[0, 2] == player && board[1, 1] == player && board[2, 0] == player) 
+            return true;
+
+        return false;
+    }
+
+    private bool IsDraw()
+    {
+        foreach (var cell in board)
+        {
+            if (string.IsNullOrEmpty(cell))
+                return false;
+        }
+        return true;
+    }
+
+    private void ResetGame()
+    {
+        board = new string[3, 3];
+        currentPlayer = "X";
+        gameStatus = null;
+        gameEnded = false;
+    }
+}
+ *@ 
