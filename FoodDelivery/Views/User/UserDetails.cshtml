@@ -1,0 +1,46 @@
+﻿@model FoodDelivery.Models.User
+<html>
+	<head>
+	<link rel="stylesheet" type="text/css" href="/css/StyleSheet.css" />
+	</head>
+<body>
+	<h1 style="color:indianred";
+	border: 1px dotted>Provide your Details</h1>
+	<div>
+
+		<form method="post" asp-action="UserDetails" asp-controller="User">
+			@*tag values combine to form action attributes*@
+
+			<div class="form-group">
+				<label for="Username">Username</label>
+				<input type="text" id="Username" name="Username" class="form-control" required />
+			</div>
+			<div class="form-group">
+				<label for="Password">Password</label>
+				<input type="password" id="Password" name="Password" class="form-control" required />
+			</div>
+
+			<div class="form-group">
+				<label for="BillingAddress">Billing Address</label>
+				<input type="text" id="BillingAddress" name="BillingAddress" class="form-control" required />
+			</div>
+
+			<div class="form-group">
+				<label for="PhoneNumber">Phone Number</label>
+				<input type="tel" id="PhoneNumber" name="PhoneNumber" class="form-control"
+					   pattern="^\+?[1-9]\d{1,14}$" required />
+				@Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+				<small class="form-text text-muted">Example: +1234567890</small>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Submit</button>
+			
+		</form>
+		@if (ViewBag.Message != null)
+		{
+		<p id="p1">@ViewBag.Message</p>
+		}
+	</div>
+</body>
+</html>
+

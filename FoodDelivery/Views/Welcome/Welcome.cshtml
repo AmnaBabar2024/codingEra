@@ -1,0 +1,35 @@
+﻿@{
+	Layout = null;
+}
+<html>
+	
+	<head>
+		<link rel="stylesheet" type="text/css" href="/css/StyleSheet.css" />
+
+	</head>
+   
+	<body>
+	<div>
+		<h1 style="color: brown;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				text-align: center;
+				justify-content: center;
+				align-items: center;
+				margin: 0;
+				padding: 2px;">
+			@ViewBag.welcome
+		</h1>
+	</div>
+	<div style="display: flex;
+		justify-content: center;
+		margin-top: 20px;">
+		<img src="~/images/welcome.jpg" alt="Welcome to Our Restaurant" style="width: 50%; height: auto; border-radius: 10px; box-shadow: 0px 3px 6px rgba(0,0,0,0.2);">
+	</div>
+	
+	<div class="c1">
+		<p>Choose option that suits you!!</p>
+		<a href="/Menu/Menu">Delivery</a> | <a href="/Reservation/CreateReservation">Dine-in Reservation</a>
+	</div>
+	
+	</body>
+</html>

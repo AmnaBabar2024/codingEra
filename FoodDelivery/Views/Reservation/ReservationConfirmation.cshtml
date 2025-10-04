@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Reservation Confirmation";
+}
+
+<h2>Reservation Confirmation</h2>
+
+@if (TempData["Error"] != null)
+
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (ViewBag.TicketNumber != null)
+{
+    <div class="alert alert-success">
+        <h4>Your reservation is confirmed!</h4>
+        <p id="p2">Your ticket number is:@ViewBag.TicketNumber</p>
+    </div>
+    <p>Keep this ticket number for reference.</p>
+
+    <a href="/Reservation/CreateReservation" class="btn btn-success">Make Another Reservation</a>
+}

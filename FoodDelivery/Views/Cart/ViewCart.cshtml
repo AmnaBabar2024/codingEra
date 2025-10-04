@@ -1,0 +1,224 @@
+﻿@* @model List<FoodDelivery.Models.Menu>
+<head>
+    <link rel="stylesheet" type="text/css" href="/css/StyleSheet.css" />
+</head>
+<h1>Your Cart</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Your cart is empty!</p>
+}
+else
+{
+    <table border="1" style="width: 100%; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>ItemId</th>
+                <th>ItemName</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Availability</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ItemId</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.Description</td>
+                    <td>@item.Price</td>
+                    <td>@item.ImageUrl</td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div>
+        <a href="/Cart/UpdateCart"></a>
+        | <a href="/Cart/ViewCart">View Cart</a>
+    </div>
+
+}
+@*  
+
+
+@model List<FoodDelivery.Models.ViewModel.CartViewModel>
+
+<h1 class="text-center" style="color:darkgoldenrod;">Your Cart</h1>
+<h2>Select a Cart View</h2>
+
+<!-- Link to view the cart by cartId -->
+<a asp-controller="Cart" asp-action="ViewByIdOrUser" asp-route-cartId="1">View Cart by Cart ID</a>
+<br />
+
+<!-- Link to view the cart by userId -->
+<a asp-controller="Cart" asp-action="ViewByIdOrUser" asp-route-userId="2">View Cart by User ID</a>
+<br />
+
+<!-- Link to view the cart from session -->
+<a asp-controller="Cart" asp-action="ViewFromSession">View Cart from Session</a>
+
+@if (Model==null || !Model.Any())
+{
+    <p style="text-align:left" >Your Cart is Empty</p>
+    <a href="/Menu/Menu" class="btn btn-primary">Browse Menu</a>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Item Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@Url.Content(item.ImageUrl)" alt="@item.ItemName" class="img-fluid" style="max-width: 100px; height: auto;" /></td>
+                    <td>@item.ItemName</td>
+                    <td>@item.Description</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td>
+                        <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" style="width: 70px;" />
+                    </td>
+                    <td>@item.Subtotal.ToString("C")</td>
+                    <td>
+                        <form method="post" asp-action="RemoveFromCart" asp-controller="Cart">
+                            <input type="hidden" name="itemId" value="@item.ItemId" />
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="cart-summary text-right">
+        <h3>Total: @Model.Sum(item => item.Subtotal).ToString("C")</h3>
+        <a href="/Menu/Menu" class="btn btn-primary">Continue Shopping</a>
+    </div>
+}
+    <style>
+        .cart-summary {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-summary h3 {
+            font-size: 1.5rem;
+            color: darkgreen;
+        }
+
+        .cart-summary a {
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        .table th, .table td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .table img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .table th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        .table td {
+            border-top: 1px solid #ddd;
+        }
+
+        .btn-danger, .btn-success, .btn-primary {
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+               background-color: #0056b3;
+        }
+    </style>
+}
+ *@
+ @model List<FoodDelivery.Models.ViewModel.CartViewModel>
+
+<h2>Your Cart</h2>
+
+@if (Model.Count == 0)
+{
+    <p>Your cart is empty!</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ItemName</td>
+                    <td>@item.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Subtotal</td>
+                    <td>
+                        <form method="post" asp-action="RemoveFromCart" asp-route-itemId="@item.ItemId">
+                            <button type="submit">Remove</button>
+                        </form>
+                        <form method="post" asp-action="UpdateCart" asp-route-itemId="@item.ItemId">
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" />
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

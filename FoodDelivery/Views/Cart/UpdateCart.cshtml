@@ -1,0 +1,16 @@
+﻿@model FoodDelivery.Models.Cart
+
+<h2>Cart Details</h2>
+
+<form method="post" action="@Url.Action("UpdateCart", "Cart")">
+    <input type="hidden" name="CartId" value="@Model.CartId" />
+    <input type="hidden" name="UserId" value="@Model.UserId" />
+    <input type="hidden" name="ItemId" value="@Model.ItemId" />
+
+    <div>
+        <label for="quantity">Quantity</label>
+        <input type="number" name="quantity" value="@Model.Quantity" min="1" />
+    </div>
+
+    <button type="submit">Update Cart</button>
+</form>

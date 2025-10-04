@@ -1,0 +1,436 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\controllers\\menucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\controllers\\menucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\cart\\viewcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\cart\\viewcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\cartrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\cartrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\cart\\updatecart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\cart\\updatecart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\menu\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\menu\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\welcome\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\welcome\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\controllers\\welcomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\controllers\\welcomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\menurepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\menurepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Food_Delivery_Dine_In/True/SqlTable/dbo.Menu.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\user\\userdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\user\\userdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\reservation\\createreservation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\reservation\\createreservation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\reservation\\reservationconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\reservation\\reservationconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\wwwroot\\css\\stylesheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\wwwroot\\css\\stylesheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\controllers\\reservationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\controllers\\reservationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\cart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\cart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\reservationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\reservationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|c:\\users\\j11\\source\\repos\\fooddelivery\\fooddelivery\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0F37EF4-394E-4D5A-AABE-1A12F04E2391}|FoodDelivery\\FoodDelivery.csproj|solutionrelative:fooddelivery\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\J11\\source\\repos\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\wwwroot\\StyleSheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FoodDelivery\\wwwroot\\StyleSheet.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Menu.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Menu\\Menu.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Menu\\Menu.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Menu\\Menu.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Menu\\Menu.cshtml",
+              "ViewState": "AgIAALQAAAAAAAAAAAASwIIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-05T00:05:09.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UpdateCart.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Cart\\UpdateCart.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Cart\\UpdateCart.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Cart\\UpdateCart.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Cart\\UpdateCart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T02:18:13.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Welcome.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Welcome\\Welcome.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Welcome\\Welcome.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Welcome\\Welcome.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Welcome\\Welcome.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAswBYAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-05T00:12:03.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ViewCart.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Cart\\ViewCart.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Cart\\ViewCart.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Cart\\ViewCart.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Cart\\ViewCart.cshtml",
+              "ViewState": "AgIAANIAAAAAAAAAAAASwN8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T01:02:53.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\CartController.cs",
+              "RelativeToolTip": "FoodDelivery\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAgBAAAAAAAAAADwvxEBAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:29:21.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CartRepository.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\CartRepository.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\CartRepository.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\CartRepository.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\CartRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-21T01:50:11.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Program.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Program.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Program.cs",
+              "RelativeToolTip": "FoodDelivery\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAUwBIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:05:56.097Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "WelcomeController.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\WelcomeController.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Controllers\\WelcomeController.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\WelcomeController.cs",
+              "RelativeToolTip": "FoodDelivery\\Controllers\\WelcomeController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAQwA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:30:42.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MenuRepository.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\MenuRepository.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\MenuRepository.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\MenuRepository.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\MenuRepository.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAQwKoAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:11:54.757Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MenuController.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\MenuController.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Controllers\\MenuController.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\MenuController.cs",
+              "RelativeToolTip": "FoodDelivery\\Controllers\\MenuController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAADwvykAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:29:00.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "dbo.Menu.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Food_Delivery_Dine_In/True/SqlTable/dbo.Menu.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/Food_Delivery_Dine_In/True/SqlTable/dbo.Menu.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2024-11-21T03:44:07.651Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Menu.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Menu.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\Menu.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Menu.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\Menu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:08:51.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\User\\UserDetails.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\User\\UserDetails.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\User\\UserDetails.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\User\\UserDetails.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAcwCUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-05T00:47:26.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CreateReservation.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Reservation\\CreateReservation.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Reservation\\CreateReservation.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Reservation\\CreateReservation.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Reservation\\CreateReservation.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAswBUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T02:58:54.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\UserController.cs",
+              "RelativeToolTip": "FoodDelivery\\Controllers\\UserController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAgwCkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:28:37.033Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ReservationConfirmation.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Reservation\\ReservationConfirmation.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Reservation\\ReservationConfirmation.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Reservation\\ReservationConfirmation.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Reservation\\ReservationConfirmation.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T02:48:19.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "StyleSheet.css",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\wwwroot\\css\\StyleSheet.css",
+              "RelativeDocumentMoniker": "FoodDelivery\\wwwroot\\css\\StyleSheet.css",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\wwwroot\\css\\StyleSheet.css",
+              "RelativeToolTip": "FoodDelivery\\wwwroot\\css\\StyleSheet.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-21T01:05:57.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Reservation.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Reservation.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\Reservation.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Reservation.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\Reservation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:16:28.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "FoodDelivery\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "FoodDelivery\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAswCkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T02:28:37.795Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Cart.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Cart.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\Cart.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\Cart.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\Cart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:13:17.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ReservationController.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\ReservationController.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Controllers\\ReservationController.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Controllers\\ReservationController.cs",
+              "RelativeToolTip": "FoodDelivery\\Controllers\\ReservationController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAC0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:30:10.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ReservationRepository.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\ReservationRepository.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\ReservationRepository.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\ReservationRepository.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\ReservationRepository.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAwwF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-21T01:49:35.595Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\User.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\User.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:01:55.235Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\UserRepository.cs",
+              "RelativeDocumentMoniker": "FoodDelivery\\Models\\UserRepository.cs",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\Models\\UserRepository.cs",
+              "RelativeToolTip": "FoodDelivery\\Models\\UserRepository.cs",
+              "ViewState": "AgIAALIAAAAAAAAAAAAwwMQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-04T23:08:28.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "StyleSheet.css",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\wwwroot\\StyleSheet.css",
+              "RelativeDocumentMoniker": "FoodDelivery\\wwwroot\\StyleSheet.css",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\FoodDelivery\\FoodDelivery\\wwwroot\\StyleSheet.css",
+              "RelativeToolTip": "FoodDelivery\\wwwroot\\StyleSheet.css",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-11-05T00:16:05.473Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\J11\\source\\repos\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "..\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\J11\\source\\repos\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "..\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAhwBMAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-05T00:26:38.917Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
